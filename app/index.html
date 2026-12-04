@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Families</title>
+<link rel="stylesheet" href="app.css">
+<script src="plotly.min.js"></script>
+</head>
+<body>
+<div id="warn" class="banner" hidden>
+  O áudio só toca pelo servidor local: dê dois cliques em <code>abrir_mapa.bat</code>
+  (ou rode <code>uv run python familias.py serve</code>).
+</div>
+
+<header class="top">
+  <div class="brand">Sound Families <span id="libinfo" class="muted"></span>
+    <button id="phoneBtn" class="phone-btn" title="abrir este app no celular">📱 Celular</button></div>
+  <div class="now">
+    <span class="eyebrow">Faixa atual</span>
+    <div id="nowTrack" class="now-track">Escolha uma faixa na busca</div>
+  </div>
+  <div class="search" role="combobox" aria-expanded="false" aria-haspopup="listbox">
+    <input id="search" type="search" placeholder="Buscar faixa ou artista…" autocomplete="off" aria-controls="searchResults">
+    <ul id="searchResults" role="listbox" hidden></ul>
+  </div>
+  <div class="player">
+    <audio id="player" controls preload="none"></audio>
+    <div id="playing" class="muted small"></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="next">Próxima faixa</button>
+  <button role="tab" data-tab="scatter">Energia × BPM</button>
+  <button role="tab" data-tab="routes">Rotas</button>
+  <button role="tab" data-tab="set">Montador de set <span id="setCount" class="badge">0</span></button>
+  <button role="tab" data-tab="map">Mapa</button>
+  <button role="tab" data-tab="styles">Estilos <span id="stBadge" class="badge">0</span></button>
+</nav>
+
+<main>
+  <!-- 1. Próxima faixa -->
+  <section id="tab-next" role="tabpanel" hidden>
+    <div class="controls">
+      <div class="seg" id="nextDir" aria-label="Direção da energia">
+        <button data-v="keep">Manter energia</button>
+        <button data-v="up">Subir</button>
+        <button data-v="down">Descer</button>
+      </div>
+      <label>Família <select id="nextFamily"></select></label>
+      <label>Momento <select id="nextPhase"></select></label>
+      <select id="nextStyle" aria-label="Estilo" hidden></select>
+      <label class="check"><input type="checkbox" id="nextHideSet" checked> ocultar faixas do set</label>
+      <button id="nextBack" class="ghost" disabled>← faixa anterior</button>
+    </div>
+    <ol id="nextList" class="cards"></ol>
+  </section>
+
+  <!-- 2. Energia × BPM -->
+  <section id="tab-scatter" role="tabpanel" hidden>
+    <div class="controls">
+      <span class="muted small">Destacar até 3:</span>
+      <div class="seg" data-hlmode aria-label="Destacar por"><button data-v="family">Famílias</button><button data-v="phase">Momentos</button><button data-v="style" hidden>Estilos</button></div>
+      <div class="chips" data-hl></div>
+      <label class="check"><input type="checkbox" id="scatterSugg" checked> mostrar próximas da faixa atual</label>
+    </div>
+    <div id="scatterPlot" class="plot"></div>
+    <p class="muted small">Clique num ponto para ouvir e torná-lo a faixa atual. Eixo horizontal: BPM · vertical: energia (0–100).</p>
+  </section>
+
+  <!-- 3. Rotas -->
+  <section id="tab-routes" role="tabpanel" hidden>
+    <div class="controls">
+      <label>Ir para
+        <select id="destType">
+          <option value="family">família</option>
+          <option value="phase">momento do set</option>
+          <option value="style">estilo</option>
+          <option value="track">faixa específica</option>
+        </select>
+      </label>
+      <select id="destValue" aria-label="Destino"></select>
+      <div class="seg" id="routeMode" aria-label="Pressa">
+        <button data-v="gradual">Gradual</button>
+        <button data-v="rapido">Corte rápido</button>
+      </div>
+      <label>Energia
+        <select id="routeDir">
+          <option value="flow">seguir o fluxo</option>
+          <option value="up">subir</option>
+          <option value="down">descer</option>
+          <option value="keep">manter</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="routeHideSet" checked> evitar faixas do set</label>
+    </div>
+    <p class="muted small">Arraste o marcador <b>atual</b> até uma família, ou escolha o destino acima.
+      As linhas entre as bolhas mostram onde há transições suaves; passe o mouse para ver as faixas-ponte.</p>
+    <div class="routes-layout">
+      <div class="graph-wrap"><svg id="graph" role="img" aria-label="Grafo de famílias e rotas"></svg>
+        <div id="graphTip" class="tip" hidden></div></div>
+      <div id="routeList" class="route-list"></div>
+    </div>
+  </section>
+
+  <!-- 4. Montador de set -->
+  <section id="tab-set" role="tabpanel" hidden>
+    <div class="controls">
+      <label>Otimizar por
+        <select id="setMode">
+          <option value="arc">arco do set (warm-up → pico → fechamento)</option>
+          <option value="flow">só transições (mantém a 1ª faixa)</option>
+        </select>
+      </label>
+      <button id="setOptimize">Otimizar ordem</button>
+      <button id="setUndo" class="ghost" title="volta para a ordem que você tinha antes de otimizar">↶ Desfazer otimização</button>
+      <button id="setSave">Salvar ordem</button>
+      <button id="setExport">Exportar .m3u8</button>
+      <button id="setClear" class="ghost">Limpar set</button>
+      <span id="setSummary" class="muted small"></span>
+    </div>
+    <div id="setPlayer" class="setplayer" aria-label="Tocar set">
+      <button id="spPlay" class="primary">▶ Tocar set</button>
+      <select id="spMode" aria-label="Modo">
+        <option value="preview">prévia das transições</option>
+        <option value="full">set completo</option>
+      </select>
+      <label>crossfade
+        <select id="spFade"><option>4</option><option selected>8</option><option>12</option><option>16</option></select> s
+      </label>
+      <span class="sp-controls" hidden>
+        <button id="spPrev" title="faixa anterior">⏮</button>
+        <button id="spToggle" title="pausar / continuar">⏸</button>
+        <button id="spNext" title="próxima faixa">⏭</button>
+        <button id="spStop" title="parar">⏹</button>
+      </span>
+      <span id="spStatus" class="muted small"></span>
+      <div class="sp-bar" hidden><div id="spProgress"></div></div>
+    </div>
+    <section id="mixBox" class="mixbox" aria-label="Mix em arquivo">
+      <div class="mix-head">
+        <b>Mix em arquivo</b>
+        <span class="muted small">um MP3 do set com os crossfades: toca com a tela bloqueada e sem internet.
+          Usa o modo e o crossfade escolhidos acima.</span>
+      </div>
+      <div class="mix-actions">
+        <button id="mixMake">🎧 Gerar mix</button>
+        <span id="mixStatus" class="muted small"></span>
+      </div>
+      <audio id="mixPlayer" controls preload="none" hidden></audio>
+      <div id="mixNow" class="small"></div>
+      <ul id="mixList" class="mix-list"></ul>
+    </section>
+    <details id="setVersions" class="versions">
+      <summary>Versões salvas <span id="versionCount" class="badge">0</span></summary>
+      <ul id="versionList"></ul>
+      <p class="muted small">Restaurar volta exatamente aquela versão. O set atual é salvo antes, automaticamente,
+        então nada se perde. O app também salva sozinho antes de otimizar e antes de limpar.</p>
+    </details>
+    <div id="setCurve" class="plot plot-small"></div>
+    <ol id="setList" class="set-list"></ol>
+    <p class="muted small">Arraste as faixas para reordenar (ou use ↑ ↓). O .m3u8 importa no rekordbox em
+      <i>File → Import → Import Playlist</i>, sem mexer no banco de dados.</p>
+  </section>
+
+  <!-- 6. Estilos -->
+  <section id="tab-styles" role="tabpanel" hidden>
+    <div class="controls">
+      <label>Mostrar
+        <select id="stView">
+          <option value="todo">a revisar, agrupadas pela sugestão</option>
+          <option value="doubt">a revisar, mais dúvida primeiro</option>
+          <option value="done">já revisadas</option>
+        </select>
+      </label>
+      <label>Estilo <select id="stStyle"></select></label>
+      <span id="stProgress" class="muted small"></span>
+    </div>
+    <p class="muted small">Ouça (▶), ajuste os estilos e confirme (✓). Clique num estilo para tirar, ou use
+      "+ estilo" para pôr outro. Cada confirmação ensina o modelo, e as sugestões das outras faixas mudam na hora.</p>
+    <div id="stList"></div>
+  </section>
+
+  <!-- 5. Mapa -->
+  <section id="tab-map" role="tabpanel" hidden>
+    <div class="controls">
+      <div class="seg" id="mapMode" aria-label="Cor">
+        <button data-v="family">Famílias</button>
+        <button data-v="energy">Energia</button>
+      </div>
+      <div class="seg" data-hlmode aria-label="Destacar por"><button data-v="family">Famílias</button><button data-v="phase">Momentos</button><button data-v="style" hidden>Estilos</button></div>
+      <div class="chips" data-hl></div>
+    </div>
+    <div id="mapPlot" class="plot plot-tall"></div>
+    <p class="muted small">Pontos próximos soam parecidos (timbre e clima). Os eixos não têm significado. Clique para ouvir.</p>
+  </section>
+</main>
+
+<dialog id="phoneDialog" class="phone-dialog">
+  <h2>Abrir no celular</h2>
+  <div id="phoneOn">
+    <p class="muted small">Com o celular no <b>mesmo Wi-Fi</b>, aponte a câmera para o código.
+      As músicas continuam vindo deste computador, que precisa ficar ligado.</p>
+    <img id="phoneQr" alt="QR code com o link do app" width="240" height="240">
+    <p class="small"><code id="phoneUrl"></code></p>
+  </div>
+  <div id="phoneOff" hidden>
+    <p class="small">O app está aberto só para este computador.</p>
+    <ol class="small phone-steps">
+      <li>Feche a janela preta do <code>abrir_mapa.bat</code>.</li>
+      <li>Dê dois cliques em <code>abrir_no_celular.bat</code>.</li>
+      <li>Se o Windows perguntar sobre o firewall, permita só em <b>redes privadas</b>.</li>
+      <li>Clique de novo em 📱 Celular: o QR code vai aparecer.</li>
+    </ol>
+  </div>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+
+<dialog id="qrDialog" class="phone-dialog">
+  <h2>Baixar no celular</h2>
+  <div id="qrOn">
+    <p class="muted small">Com o celular no <b>mesmo Wi-Fi</b>, aponte a câmera para o código:
+      o download do mix começa sozinho.</p>
+    <img id="qrImg" alt="QR code para baixar o mix" width="240" height="240">
+    <p id="qrName" class="small"></p>
+    <p class="muted small" id="qrHint"></p>
+  </div>
+  <div id="qrOff" hidden>
+    <p class="small">Para baixar no celular, o app precisa estar aberto pelo <code>abrir_no_celular.bat</code>.</p>
+    <ol class="small phone-steps">
+      <li>Feche a janela preta do <code>abrir_mapa.bat</code>.</li>
+      <li>Dê dois cliques em <code>abrir_no_celular.bat</code>.</li>
+      <li>Volte aqui e clique de novo em 📱 QR.</li>
+    </ol>
+  </div>
+  <form method="dialog"><button>Fechar</button></form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
