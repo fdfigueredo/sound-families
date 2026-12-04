@@ -1,0 +1,18 @@
+[project]
+name = "rekordbox-familias"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.5.9",
+    "demucs>=4.0.1",
+    "faster-whisper>=1.2.1",
+    "librosa>=1.0.0",
+    "mcp[cli]>=2.2.0",
+    "plotly>=7.1.0",
+    "pyrekordbox>=0.4.4",
+    "qrcode>=8.2",
+    "scikit-learn>=1.9.1",
+    "torch>=2.14.0",
+    "transformers>=5.17.0",
+    "umap-learn>=0.5.12",
+]
