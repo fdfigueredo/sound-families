@@ -1,0 +1,343 @@
+{
+ "n_avaliadas": 57,
+ "estilos_com_3_ou_mais": {
+  "Funk / Bass BR": 31,
+  "Funk House": 14,
+  "Funk Minimal": 6,
+  "Brasilidades": 12,
+  "Disco / Boogie": 11,
+  "R&B / Soul": 3
+ },
+ "estilos_com_menos_de_3": {
+  "Tech House": 1,
+  "House": 1,
+  "Deep House": 1,
+  "Afro / Latin House": 1
+ },
+ "estilos_sem_exemplo": [
+  "French House",
+  "Italo Disco",
+  "Minimal",
+  "Electroclash / Techno",
+  "Synth-pop / Disco-pop",
+  "Downtempo / Dreamy"
+ ],
+ "faixas_multirrotulo": 24,
+ "checagem_vs_estilos_modelo_py": 0,
+ "variantes": {
+  "Modelo do app (prior + kNN + limiar)": {
+   "top1": 0.7543859649122807,
+   "top3": 0.9649122807017544,
+   "f1_macro": 0.7373593073593073,
+   "f1_por_estilo": {
+    "Funk / Bass BR": 0.8727272727272727,
+    "Funk House": 0.5714285714285714,
+    "Funk Minimal": 0.6,
+    "Brasilidades": 0.7,
+    "Disco / Boogie": 0.88,
+    "R&B / Soul": 0.8
+   },
+   "acerto_exato_conjunto": 0.49122807017543857,
+   "cobertura": 0.7894736842105263,
+   "ic95_top1": [
+    0.631578947368421,
+    0.8596491228070176
+   ],
+   "ic95_f1_macro": [
+    0.5511491611305717,
+    0.8368912108112476
+   ]
+  },
+  "Baseline: só prior Discogs/MAEST": {
+   "top1": 0.5087719298245614,
+   "top3": 0.8245614035087719,
+   "f1_macro": 0.42608695652173917,
+   "f1_por_estilo": {
+    "Funk / Bass BR": 0.45,
+    "Funk House": 0.0,
+    "Funk Minimal": 0.0,
+    "Brasilidades": 0.4,
+    "Disco / Boogie": 0.9565217391304348,
+    "R&B / Soul": 0.75
+   },
+   "acerto_exato_conjunto": 0.2807017543859649,
+   "cobertura": 0.47368421052631576,
+   "ic95_top1": [
+    0.3684210526315789,
+    0.631578947368421
+   ],
+   "ic95_f1_macro": [
+    0.2982431773879142,
+    0.4922042230818826
+   ]
+  },
+  "Baseline: classe mais frequente": {
+   "top1": 0.543859649122807,
+   "top3": 0.8421052631578947,
+   "f1_macro": 0.11742424242424243,
+   "f1_por_estilo": {
+    "Funk / Bass BR": 0.7045454545454546,
+    "Funk House": 0.0,
+    "Funk Minimal": 0.0,
+    "Brasilidades": 0.0,
+    "Disco / Boogie": 0.0,
+    "R&B / Soul": 0.0
+   },
+   "acerto_exato_conjunto": 0.2807017543859649,
+   "cobertura": 1.0,
+   "ic95_top1": [
+    0.42105263157894735,
+    0.6666666666666666
+   ],
+   "ic95_f1_macro": [
+    0.09583333333333333,
+    0.13333333333333333
+   ]
+  },
+  "Ablação: kNN sem prior": {
+   "top1": 0.8070175438596491,
+   "top3": 0.9473684210526315,
+   "f1_macro": 0.755977982590886,
+   "f1_por_estilo": {
+    "Funk / Bass BR": 0.8928571428571429,
+    "Funk House": 0.7096774193548387,
+    "Funk Minimal": 0.6,
+    "Brasilidades": 0.7,
+    "Disco / Boogie": 0.8333333333333334,
+    "R&B / Soul": 0.8
+   },
+   "acerto_exato_conjunto": 0.543859649122807,
+   "cobertura": 0.7894736842105263,
+   "ic95_top1": [
+    0.7017543859649122,
+    0.9122807017543859
+   ],
+   "ic95_f1_macro": [
+    0.5762926542949033,
+    0.8529970535177648
+   ]
+  },
+  "Ablação: sem limiar por vizinhança": {
+   "top1": 0.8771929824561403,
+   "top3": 0.9824561403508771,
+   "f1_macro": 0.768653483992467,
+   "f1_por_estilo": {
+    "Funk / Bass BR": 0.9152542372881356,
+    "Funk House": 0.6666666666666666,
+    "Funk Minimal": 0.6,
+    "Brasilidades": 0.75,
+    "Disco / Boogie": 0.88,
+    "R&B / Soul": 0.8
+   },
+   "acerto_exato_conjunto": 0.5263157894736842,
+   "cobertura": 0.9649122807017544,
+   "ic95_top1": [
+    0.7894736842105263,
+    0.9649122807017544
+   ],
+   "ic95_f1_macro": [
+    0.5888265067146116,
+    0.8614795266008501
+   ]
+  }
+ },
+ "app_top1_com_confianca": {
+  "n": 45,
+  "top1": 0.7777777777777778
+ },
+ "app_top1_sem_confianca": {
+  "n": 12,
+  "top1": 0.6666666666666666
+ },
+ "app_vs_prior_top1": {
+  "so_app_acerta": 18,
+  "so_prior_acerta": 4,
+  "p_mcnemar_exato": 0.004343509674072266
+ },
+ "confusao": {
+  "linhas_verdade": [
+   "Funk / Bass BR",
+   "Funk House",
+   "Funk Minimal",
+   "Brasilidades",
+   "Disco / Boogie",
+   "R&B / Soul"
+  ],
+  "colunas_previsto_top1": [
+   "Funk / Bass BR",
+   "Funk House",
+   "Funk Minimal",
+   "Brasilidades",
+   "Disco / Boogie",
+   "R&B / Soul",
+   "outro"
+  ],
+  "app": [
+   [
+    18,
+    5,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   [
+    0,
+    6,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   [
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    4,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    10,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0
+   ]
+  ],
+  "prior": [
+   [
+    9,
+    0,
+    0,
+    0,
+    0,
+    1,
+    21
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    14
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5
+   ],
+   [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    11,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ]
+  ]
+ },
+ "funk_vs_house": {
+  "app": {
+   "funk_house_verdadeiras": 14,
+   "funk_house_top1_certo": 6,
+   "funk_house_top1_funk_bass": 3,
+   "funk_house_top1_algum_house": 3,
+   "funk_house_no_conjunto_sugerido": 8,
+   "so_funk_bass_previstas_como_funk_house_top1": 5,
+   "so_funk_bass_total": 22,
+   "faixas_house_rotuladas": 3
+  },
+  "prior": {
+   "funk_house_verdadeiras": 14,
+   "funk_house_top1_certo": 0,
+   "funk_house_top1_funk_bass": 0,
+   "funk_house_top1_algum_house": 8,
+   "funk_house_no_conjunto_sugerido": 0,
+   "so_funk_bass_previstas_como_funk_house_top1": 0,
+   "so_funk_bass_total": 22,
+   "faixas_house_rotuladas": 3
+  }
+ },
+ "biblioteca_nao_revisada": {
+  "faixas": 194,
+  "com_sugestao_confiante": 90,
+  "sugestoes_por_estilo": {
+   "House": 83,
+   "Synth-pop / Disco-pop": 37,
+   "Electroclash / Techno": 37,
+   "French House": 20,
+   "Tech House": 14,
+   "Disco / Boogie": 7,
+   "Deep House": 4,
+   "R&B / Soul": 3,
+   "Funk House": 3,
+   "Funk / Bass BR": 3,
+   "Downtempo / Dreamy": 3,
+   "Brasilidades": 2,
+   "Afro / Latin House": 1,
+   "Italo Disco": 1,
+   "Funk Minimal": 1
+  }
+ },
+ "limiar_na_biblioteca_nao_revisada": {
+  "app": {
+   "com_algum_funk": 6,
+   "maest_diz_house": 108,
+   "maest_diz_house_e_recebe_funk": 1
+  },
+  "nogate": {
+   "com_algum_funk": 101,
+   "maest_diz_house": 108,
+   "maest_diz_house_e_recebe_funk": 61
+  }
+ }
+}

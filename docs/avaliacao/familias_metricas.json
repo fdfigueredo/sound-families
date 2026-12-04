@@ -1,0 +1,56 @@
+{
+ "faixas": 251,
+ "familias_no_app": 8,
+ "sem_familia_clara_unclear": 27,
+ "fora_do_nucleo_core_false": 67,
+ "silhueta_app_clap_cosseno_todas": 0.10749436519082471,
+ "silhueta_app_clap_cosseno_so_nucleo": 0.12292869908503898,
+ "silhueta_rotulos_embaralhados_media": -0.07934884525587944,
+ "rerun_seed42": {
+  "clusters": 13,
+  "ruido": 46,
+  "ruido_pct": 0.18326693227091634,
+  "silhueta_umap10_sem_ruido": 0.4321277494029609,
+  "silhueta_clap_sem_ruido": 0.11805866864152212,
+  "ari_vs_familias_do_app": 0.3362789389816469,
+  "dbcv_umap10": 0.40097353129505514
+ },
+ "estabilidade_10_seeds": {
+  "ari_medio": 0.6262643914521976,
+  "ari_min": 0.5141012732769481,
+  "clusters_por_seed": [
+   13,
+   12,
+   11,
+   12,
+   9,
+   14,
+   11,
+   12,
+   14,
+   13
+  ],
+  "ruido_por_seed": [
+   46,
+   40,
+   35,
+   51,
+   42,
+   48,
+   39,
+   35,
+   45,
+   37
+  ]
+ },
+ "silhueta_por_familia": {
+  "Raw / Distorted Electro-Funk": 0.013915590109368759,
+  "Festive / Tamborzão Grooves": 0.1540674102588168,
+  "Driving / Punchy Kicks & Sub Bass": 0.17474866034891817,
+  "Euphoric / Retro Disco-Pop Synths": 0.10499842669271099,
+  "Hypnotic / Filtered Synth Loops": 0.14679656276355654,
+  "Nocturnal / Rolling Tech-House Loops": 0.10561875363161922,
+  "Dreamy / Airy Keys & Soft Vocals": 0.17694143081322103,
+  "Groovy / Disco, Soul & MPB": 0.06873921785971746
+ }
+}

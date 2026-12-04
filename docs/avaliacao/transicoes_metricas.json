@@ -1,0 +1,76 @@
+{
+ "faixas_no_set": 32,
+ "ids_nao_encontrados": 0,
+ "selftest_pior_diferenca": 1.266666666666083e-05,
+ "ordens": {
+  "Ordem salva (set atual)": {
+   "transicoes": 31,
+   "suave": 12,
+   "ok": 11,
+   "difícil": 8,
+   "custo_medio": 0.32211302534994507,
+   "trocas_bruscas_estilo": 1,
+   "distancia_arco": 12.903168943517963
+  },
+  "Aleatória (média de 100)": {
+   "transicoes": 31.0,
+   "suave": 4.01,
+   "ok": 7.72,
+   "difícil": 19.27,
+   "custo_medio": 0.5315962121372865,
+   "trocas_bruscas_estilo": 3.93,
+   "distancia_arco": 23.603011895357348
+  },
+  "Só por BPM": {
+   "transicoes": 31,
+   "suave": 5,
+   "ok": 9,
+   "difícil": 17,
+   "custo_medio": 0.4185932795698925,
+   "trocas_bruscas_estilo": 2,
+   "distancia_arco": 15.554559652734259
+  },
+  "Otimizar: arco (padrão)": {
+   "transicoes": 31,
+   "suave": 15,
+   "ok": 12,
+   "difícil": 4,
+   "custo_medio": 0.26060697354103735,
+   "trocas_bruscas_estilo": 1,
+   "distancia_arco": 8.985299503003041
+  },
+  "Otimizar: fluxo": {
+   "transicoes": 31,
+   "suave": 20,
+   "ok": 9,
+   "difícil": 2,
+   "custo_medio": 0.20946180124571334,
+   "trocas_bruscas_estilo": 0,
+   "distancia_arco": 17.539067212867142
+  }
+ },
+ "aleatoria_p5_p95": {
+  "suave": [
+   2.0,
+   7.0
+  ],
+  "ok": [
+   5.0,
+   11.0
+  ],
+  "difícil": [
+   16.0,
+   22.049999999999997
+  ],
+  "custo_medio": [
+   0.4819565201428424,
+   0.5752358042348437
+  ]
+ },
+ "limiares": {
+  "suave": "custo <= 0.25",
+  "ok": "<= 0.45",
+  "difícil": "> 0.45",
+  "nota": "queda de energia >= 30 rebaixa 'suave' para 'ok' (como no app)"
+ }
+}
