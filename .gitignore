@@ -1,0 +1,76 @@
+# --- Áudio (nunca versionar música)
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.wav
+*.aif
+*.aiff
+*.ogg
+*.opus
+mixes/
+
+# --- Banco do rekordbox e cópias
+master.db*
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+backups/
+
+# --- Caches de embeddings, ChromaDB e modelos baixados
+chroma/
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+models/
+pretrained_models/
+.cache/
+hf_cache/
+torch_hub/
+
+# --- Dados da biblioteca do autor (gerados pelo pipeline, ficam só na máquina)
+app/biblioteca.json
+app/escuta.json
+app_state.json
+clusters.json
+escuta.json
+estilos.json
+features.json
+names.json
+faixas.csv
+ordem_playlists.txt
+*.m3u
+*.m3u8
+*.log
+# scripts pontuais com IDs de faixas e playlists pessoais
+mini_sets.py
+piaui_*.py
+piaui_*.json
+dedup.py
+# detalhes por faixa da avaliação (fora do repositório, mas por garantia)
+avaliacao-detalhes/
+
+# --- Segredos
+.env
+.env.*
+*.key
+*.pem
+*token*
+*secret*
+credentials*.json
+
+# --- Python / ferramentas
+.venv/
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
